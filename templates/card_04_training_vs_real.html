@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1200px; height: 1300px; overflow: hidden;
+    background: #f6f4ee;
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+    color: #14161a;
+  }
+  .wrap {
+    width: 1200px; height: 1300px; padding: 54px 60px 44px;
+    background:
+      radial-gradient(500px 360px at 88% 10%, rgba(5, 150, 105, 0.09), transparent 65%),
+      radial-gradient(480px 340px at 10% 90%, rgba(220, 38, 38, 0.08), transparent 65%),
+      #f6f4ee;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .top-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 16px; border-bottom: 2px solid #14161a;
+  }
+  .kicker {
+    padding: 6px 16px; border-radius: 999px; background: #059669; color: #ffffff;
+    font-size: 15px; font-weight: 800; letter-spacing: 0.05em;
+  }
+  .meta-r { font-family: Consolas, monospace; font-size: 16px; font-weight: 700; color: #475569; }
+  .header { margin: 22px 0 20px; }
+  .header h1 { font-size: 38px; font-weight: 900; line-height: 1.2; margin-bottom: 10px; }
+  .header h1 span { color: #059669; }
+  .header p { font-size: 20px; color: #475569; }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; flex: 1; margin-bottom: 22px; }
+  .col {
+    background: #ffffff; border-radius: 22px; padding: 30px 28px;
+    border: 1.5px solid rgba(20, 22, 26, 0.12);
+    box-shadow: 0 12px 26px rgba(20, 22, 26, 0.05);
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .old { border-top: 6px solid #dc2626; }
+  .new { border-top: 6px solid #059669; }
+  .c-title { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px dashed rgba(20, 22, 26, 0.16); }
+  .c-title h2 { font-size: 26px; font-weight: 900; }
+  .old .c-title h2 { color: #b91c1c; }
+  .new .c-title h2 { color: #047857; }
+  .badge { font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 8px; }
+  .old .badge { background: #fef2f2; color: #dc2626; }
+  .new .badge { background: #ecfdf5; color: #059669; }
+  .pt { padding: 16px 18px; border-radius: 14px; }
+  .old .pt { background: #fef2f2; border: 1px solid #fecaca; }
+  .new .pt { background: #ecfdf5; border: 1px solid #a7f3d0; }
+  .pt .t { font-size: 18px; font-weight: 900; margin-bottom: 6px; }
+  .old .pt .t { color: #991b1b; }
+  .new .pt .t { color: #065f46; }
+  .pt p { font-size: 17.5px; line-height: 1.52; color: #334155; }
+  .bottom-bar {
+    background: #14161a; color: #f6f4ee; border-radius: 16px;
+    padding: 22px 28px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .bottom-bar strong { font-size: 23px; }
+  .bottom-bar span { color: #6ee7b7; font-size: 17px; font-weight: 700; }
+  .footer {
+    margin-top: 16px; padding-top: 16px; border-top: 1.5px solid rgba(20, 22, 26, 0.14);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 19px; color: #475569; font-weight: 600;
+  }
+  .footer .brand { font-family: Consolas, monospace; color: #14161a; font-weight: 800; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-meta">
+      <div class="kicker">政企与企业 AI 内训实操复盘</div>
+      <div class="meta-r">TRAINING THAT ACTUALLY SHIPS</div>
+    </div>
+    <div class="header">
+      <h1>为什么 90% 的企业 AI 培训上完就忘？我们改了这 <span>3 件事</span></h1>
+      <p>从“台上讲大模型概念”彻底转向“带着真实业务文档现场跑通”</p>
+    </div>
+    <div class="compare">
+      <div class="col old">
+        <div class="c-title"><h2>× 传统概念式内训</h2><span class="badge">次日遗忘率 90%</span></div>
+        <div class="pt">
+          <div class="t">01 · 照本宣科讲通用 PPT</div>
+          <p>大谈大模型发展史与炫酷海外 Demo，员工听完觉得“很厉害，但跟我手头的活无关”。</p>
+        </div>
+        <div class="pt">
+          <div class="t">02 · 一口气堆 20 个花哨工具</div>
+          <p>全员注册一堆用不上的账号，回到工位面对真实表格和公文依然无从下手。</p>
+        </div>
+        <div class="pt">
+          <div class="t">03 · 课后只留一份 PDF 课件</div>
+          <p>没有拆进具体岗位流程，一周后全员退回纯手工模式，培训费打水漂。</p>
+        </div>
+      </div>
+      <div class="col new">
+        <div class="c-title"><h2>✓ 青数聚实战交付工作坊</h2><span class="badge">次日即用</span></div>
+        <div class="pt">
+          <div class="t">01 · 课前收真活，100% 企业真案例</div>
+          <p>提前收集各岗位最重复、最耗时的 3 类真实文档与报表，课堂直接拿真活开刀。</p>
+        </div>
+        <div class="pt">
+          <div class="t">02 · 现场带练「3 步最小闭环」</div>
+          <p>每个岗位只锁 1–2 个最顺手工具，当场带着员工把本周要交的真实任务跑完验收。</p>
+        </div>
+        <div class="pt">
+          <div class="t">03 · 交付一页纸岗位 SOP + 模板包</div>
+          <p>把跑通的流程固化为可直接复制的清单与模板，第二天照抄立省 2 小时重复劳动。</p>
+        </div>
+      </div>
+    </div>
+    <div class="bottom-bar">
+      <strong>老板买的不是“知道 AI 很厉害”，而是“明天就能省下真功夫”</strong>
+      <span>支持半日高管课 / 1–2 天实战工作坊</span>
+    </div>
+    <div class="footer">
+      <div>企业 AI 落地与内训合作见主页官网</div>
+      <div class="brand">青数聚 AI 实战 ｜ @maohaibo8248</div>
+    </div>
+  </div>
+</body>
+</html>

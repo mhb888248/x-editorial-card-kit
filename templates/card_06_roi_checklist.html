@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1200px; height: 1420px; overflow: hidden;
+    background: #f6f4ee;
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+    color: #14161a;
+  }
+  .wrap {
+    width: 1200px; height: 1420px; padding: 54px 60px 44px;
+    background:
+      radial-gradient(520px 360px at 90% 8%, rgba(234, 88, 12, 0.09), transparent 65%),
+      radial-gradient(480px 360px at 10% 92%, rgba(37, 99, 235, 0.08), transparent 65%),
+      #f6f4ee;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .top-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 16px; border-bottom: 2px solid #14161a;
+  }
+  .kicker {
+    padding: 6px 16px; border-radius: 999px; background: #ea580c; color: #ffffff;
+    font-size: 15px; font-weight: 800; letter-spacing: 0.05em;
+  }
+  .meta-r { font-family: Consolas, monospace; font-size: 16px; font-weight: 700; color: #475569; }
+  .header { margin: 20px 0 18px; }
+  .header h1 { font-size: 44px; font-weight: 900; line-height: 1.2; margin-bottom: 8px; }
+  .header h1 span { color: #ea580c; }
+  .header p { font-size: 20px; color: #475569; }
+  .checks { display: flex; flex-direction: column; gap: 15px; flex: 1; justify-content: center; }
+  .chk {
+    background: #ffffff; border: 1.5px solid rgba(20, 22, 26, 0.12);
+    border-radius: 18px; padding: 20px 24px;
+    box-shadow: 0 8px 18px rgba(20, 22, 26, 0.04);
+    display: grid; grid-template-columns: 44px 1fr 78px; gap: 18px; align-items: center;
+  }
+  .box-sq {
+    width: 38px; height: 38px; border-radius: 10px;
+    border: 2.5px solid #14161a; display: flex; align-items: center; justify-content: center;
+    font-family: Consolas, monospace; font-size: 18px; font-weight: 900; color: #14161a;
+  }
+  .chk p { font-size: 20px; font-weight: 700; color: #14161a; line-height: 1.4; }
+  .pts {
+    text-align: center; padding: 6px 10px; border-radius: 8px;
+    background: #fff7ed; color: #c2410c; font-family: Consolas, monospace; font-size: 15px; font-weight: 800;
+  }
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+  .t-card { border-radius: 16px; padding: 18px 20px; }
+  .t1 { background: #ecfdf5; border: 1.5px solid #6ee7b7; color: #065f46; }
+  .t2 { background: #eff6ff; border: 1.5px solid #93c5fd; color: #1e40af; }
+  .t3 { background: #fef2f2; border: 1.5px solid #fca5a5; color: #991b1b; }
+  .t-card .sc { font-size: 22px; font-weight: 900; margin-bottom: 4px; }
+  .t-card p { font-size: 16px; font-weight: 600; }
+  .footer {
+    margin-top: 16px; padding-top: 16px; border-top: 1.5px solid rgba(20, 22, 26, 0.14);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 19px; color: #475569; font-weight: 600;
+  }
+  .footer .brand { font-family: Consolas, monospace; color: #14161a; font-weight: 800; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-meta">
+      <div class="kicker">AI 采购与定制防坑自检表 · 建议转给合伙人</div>
+      <div class="meta-r">AI ROI CHECKLIST · 6 POINTS</div>
+    </div>
+    <div class="header">
+      <h1>老板花钱买 AI 前，先拿这张 <span>6 问自检表</span> 打分</h1>
+      <p>每满足 1 条得 1 分，算清账再掏钱，拒绝为“概念演示”买单</p>
+    </div>
+    <div class="checks">
+      <div class="chk"><div class="box-sq">1</div><p>这个环节是不是每天 / 每周都在高频重复发生？</p><div class="pts">+1 分</div></div>
+      <div class="chk"><div class="box-sq">2</div><p>做完之后，能否直接量化出省了多少小时或多了多少线索？</p><div class="pts">+1 分</div></div>
+      <div class="chk"><div class="box-sq">3</div><p>能不能先用现有电脑 / 免费额度跑出 1 个最小样板再加预算？</p><div class="pts">+1 分</div></div>
+      <div class="chk"><div class="box-sq">4</div><p>涉及客户隐私或政企敏感数据时，是否明确隔离在本地处理？</p><div class="pts">+1 分</div></div>
+      <div class="chk"><div class="box-sq">5</div><p>交付物里是否包含员工能看懂的 SOP 文档，而非黑盒代码？</p><div class="pts">+1 分</div></div>
+      <div class="chk"><div class="box-sq">6</div><p>对外发布、财务审批与客户承诺，是否依然由真人把最后一道关？</p><div class="pts">+1 分</div></div>
+    </div>
+    <div class="tiers">
+      <div class="t-card t1"><div class="sc">5–6 分 · 立刻干</div><p>痛点真实、ROI 极高，直接立项推进</p></div>
+      <div class="t-card t2"><div class="sc">3–4 分 · 缩范围</div><p>砍掉花哨需求，先种 7 天最小试验田</p></div>
+      <div class="t-card t3"><div class="sc">0–2 分 · 果断停</div><p>99% 是交智商税，立刻保住预算</p></div>
+    </div>
+    <div class="footer">
+      <div>转给正在评估 AI 预算的老板或负责人</div>
+      <div class="brand">青数聚 AI 实战 ｜ @maohaibo8248</div>
+    </div>
+  </div>
+</body>
+</html>

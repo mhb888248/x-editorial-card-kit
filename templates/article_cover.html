@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 2500px; height: 1000px; overflow: hidden;
+    background: #f5f2eb;
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+    color: #14161a;
+  }
+  .canvas {
+    position: relative; width: 2500px; height: 1000px;
+    padding: 86px 124px;
+    background:
+      radial-gradient(1000px 640px at 86% 14%, rgba(37, 99, 235, 0.12), transparent 65%),
+      radial-gradient(860px 600px at 14% 88%, rgba(5, 150, 105, 0.1), transparent 65%),
+      #f5f2eb;
+    display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 80px; align-items: center;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(20, 22, 26, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(20, 22, 26, 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .top-stripe {
+    position: absolute; top: 0; left: 0; right: 0; height: 12px;
+    background: linear-gradient(90deg, #14161a 0%, #2563eb 55%, #059669 100%);
+  }
+  .left, .right { position: relative; z-index: 2; }
+  .left { display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+  .kicker-row { display: flex; align-items: center; gap: 24px; }
+  .kicker {
+    padding: 14px 30px; border-radius: 999px;
+    background: #14161a; color: #f5f2eb;
+    font-size: 28px; font-weight: 800; letter-spacing: 0.08em;
+  }
+  .author { font-family: Consolas, monospace; font-size: 30px; font-weight: 700; color: #475569; }
+  .mid h1 {
+    font-size: 98px; font-weight: 900; line-height: 1.15; letter-spacing: -0.02em;
+    color: #14161a; margin-bottom: 30px;
+  }
+  .mid h1 span {
+    color: #2563eb;
+    background: linear-gradient(180deg, transparent 66%, rgba(37, 99, 235, 0.16) 66%);
+  }
+  .mid p { font-size: 40px; color: #334155; font-weight: 500; line-height: 1.45; }
+  .chips { display: flex; gap: 20px; }
+  .chip {
+    padding: 18px 30px; border-radius: 16px;
+    background: #ffffff; border: 2px solid rgba(20, 22, 26, 0.14);
+    font-size: 28px; font-weight: 800; color: #14161a;
+    box-shadow: 0 8px 20px rgba(20, 22, 26, 0.05);
+  }
+  .chip span { color: #2563eb; font-family: Consolas, monospace; margin-right: 10px; }
+
+  /* 右侧三层架构大卡 */
+  .arch {
+    background: #ffffff; border: 3px solid #14161a; border-radius: 36px;
+    padding: 46px 44px;
+    box-shadow: 18px 18px 0 #14161a;
+    display: flex; flex-direction: column; gap: 26px;
+  }
+  .arch-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 22px; border-bottom: 2px dashed rgba(20, 22, 26, 0.18);
+    font-family: Consolas, monospace; font-size: 24px; font-weight: 800; color: #475569;
+  }
+  .layer {
+    border-radius: 22px; padding: 28px 32px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .l1 { background: #ecfdf5; border: 2px solid #6ee7b7; }
+  .l2 { background: #eff6ff; border: 2px solid #93c5fd; }
+  .l3 { background: #14161a; color: #ffffff; }
+  .layer .t { font-size: 34px; font-weight: 900; margin-bottom: 6px; }
+  .l1 .t { color: #065f46; }
+  .l2 .t { color: #1e3a8a; }
+  .l3 .t { color: #ffffff; }
+  .layer .s { font-size: 24px; opacity: 0.82; font-weight: 600; }
+  .layer .badge {
+    font-family: Consolas, monospace; font-size: 24px; font-weight: 800;
+    padding: 10px 20px; border-radius: 12px;
+  }
+  .l1 .badge { background: #059669; color: #ffffff; }
+  .l2 .badge { background: #2563eb; color: #ffffff; }
+  .l3 .badge { background: #38bdf8; color: #0f172a; }
+  .down { text-align: center; font-size: 32px; font-weight: 900; color: #94a3b8; line-height: 0.6; }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="grid"></div>
+    <div class="top-stripe"></div>
+    <div class="left">
+      <div class="kicker-row">
+        <div class="kicker">X ARTICLE · 实战长文指南</div>
+        <div class="author">青数聚 AI 实战 ｜ @maohaibo8248</div>
+      </div>
+      <div class="mid">
+        <h1>从 0 到 1 搭建<br /><span>企业级 AI 提效流水线</span></h1>
+        <p>算力分层省钱 × 5 大避坑排查 × 7 天跑通最小商业闭环</p>
+      </div>
+      <div class="chips">
+        <div class="chip"><span>01</span> 不烧钱算力分工</div>
+        <div class="chip"><span>02</span> 5 大排雷清单</div>
+        <div class="chip"><span>03</span> 沉淀 Skill 资产</div>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="arch">
+        <div class="arch-head"><span>ARCHITECTURE · V2.0</span><span>ROI VERIFIED</span></div>
+        <div class="layer l1">
+          <div>
+            <div class="t">01 · 本地免费算力层</div>
+            <div class="s">清洗 / 脱敏 / 初稿 / 私有知识库</div>
+          </div>
+          <div class="badge">80% · ¥0</div>
+        </div>
+        <div class="down">↓</div>
+        <div class="layer l2">
+          <div>
+            <div class="t">02 · 多智能体编排层</div>
+            <div class="s">固定 Rules + 脚本 + 可复用 Skill</div>
+          </div>
+          <div class="badge">SOP 固化</div>
+        </div>
+        <div class="down">↓</div>
+        <div class="layer l3">
+          <div>
+            <div class="t">03 · 人工 20% 终审发布</div>
+            <div class="s">注入一线观点 · 合规零风控交付</div>
+          </div>
+          <div class="badge">LIVE ✓</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

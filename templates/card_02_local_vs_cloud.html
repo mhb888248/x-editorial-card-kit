@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1200px; height: 1350px; overflow: hidden;
+    background: #f6f4ee;
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+    color: #14161a;
+  }
+  .wrap {
+    width: 1200px; height: 1350px; padding: 54px 60px 44px;
+    background:
+      radial-gradient(520px 360px at 14% 12%, rgba(5, 150, 105, 0.09), transparent 65%),
+      radial-gradient(520px 360px at 88% 12%, rgba(37, 99, 235, 0.09), transparent 65%),
+      #f6f4ee;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .top-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 16px; border-bottom: 2px solid #14161a;
+  }
+  .kicker {
+    padding: 6px 16px; border-radius: 999px; background: #2563eb; color: #ffffff;
+    font-size: 15px; font-weight: 800; letter-spacing: 0.05em;
+  }
+  .meta-r { font-family: Consolas, monospace; font-size: 16px; font-weight: 700; color: #475569; }
+
+  .header { margin: 20px 0 18px; }
+  .header h1 { font-size: 44px; font-weight: 900; line-height: 1.2; color: #14161a; margin-bottom: 8px; }
+  .header p { font-size: 20px; color: #475569; }
+
+  /* 80/20 可视化成本分流条 */
+  .ratio-card {
+    background: #ffffff; border: 1.5px solid rgba(20, 22, 26, 0.12);
+    border-radius: 18px; padding: 20px 24px; margin-bottom: 20px;
+    box-shadow: 0 8px 20px rgba(20, 22, 26, 0.04);
+  }
+  .ratio-head {
+    display: flex; justify-content: space-between; font-size: 16px; font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .ratio-head .l { color: #059669; }
+  .ratio-head .r { color: #2563eb; }
+  .bar {
+    height: 22px; border-radius: 999px; overflow: hidden; display: flex;
+    background: #e2e8f0;
+  }
+  .bar-l { width: 80%; background: linear-gradient(90deg, #10b981, #059669); }
+  .bar-r { width: 20%; background: linear-gradient(90deg, #3b82f6, #1d4ed8); }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; flex: 1; margin-bottom: 20px; }
+  .panel {
+    background: #ffffff; border-radius: 22px; padding: 28px 28px;
+    border: 1.5px solid rgba(20, 22, 26, 0.12);
+    box-shadow: 0 12px 26px rgba(20, 22, 26, 0.05);
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .p-local { border-top: 6px solid #059669; }
+  .p-cloud { border-top: 6px solid #2563eb; }
+  .p-head { display: flex; align-items: center; gap: 14px; padding-bottom: 16px; border-bottom: 1px dashed rgba(20, 22, 26, 0.14); }
+  .p-ico {
+    width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .p-local .p-ico { background: #ecfdf5; color: #059669; }
+  .p-cloud .p-ico { background: #eff6ff; color: #2563eb; }
+  .p-head .sub { font-family: Consolas, monospace; font-size: 13px; font-weight: 800; color: #64748b; }
+  .p-head h2 { font-size: 26px; font-weight: 900; color: #14161a; }
+
+  .item .lbl {
+    display: inline-block; font-size: 13px; font-weight: 800; padding: 3px 10px;
+    border-radius: 6px; margin-bottom: 6px;
+  }
+  .p-local .lbl { background: #ecfdf5; color: #065f46; }
+  .p-cloud .lbl { background: #eff6ff; color: #1e40af; }
+  .item p { font-size: 19px; line-height: 1.52; color: #334155; }
+  .item p strong { color: #14161a; font-weight: 800; }
+
+  .rule-box {
+    background: #14161a; color: #f6f4ee; border-radius: 16px;
+    padding: 22px 30px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .rule-box .quote { font-size: 27px; font-weight: 900; }
+  .rule-box .quote span { color: #38bdf8; }
+  .rule-box .note { font-size: 17px; color: #94a3b8; font-weight: 600; }
+
+  .footer {
+    margin-top: 16px; padding-top: 16px; border-top: 1.5px solid rgba(20, 22, 26, 0.14);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 19px; color: #475569; font-weight: 600;
+  }
+  .footer .brand { font-family: Consolas, monospace; color: #14161a; font-weight: 800; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-meta">
+      <div class="kicker">AI 算力省钱决策表 · 实测分工</div>
+      <div class="meta-r">COMPUTE ROUTING · 80 / 20 RULE</div>
+    </div>
+
+    <div class="header">
+      <h1>本机免费显卡 vs 云端付费 API，怎么选不交智商税？</h1>
+      <p>用对混合路由分工，中小团队与个人创作者可立省 70%–80% 无效算力账单</p>
+    </div>
+
+    <div class="ratio-card">
+      <div class="ratio-head">
+        <span class="l">● 80% 日常高频脏活 → 本机免费算力（边际成本 ¥0）</span>
+        <span class="r">20% 关键决策 → 云端顶配 ●</span>
+      </div>
+      <div class="bar"><div class="bar-l"></div><div class="bar-r"></div></div>
+    </div>
+
+    <div class="cols">
+      <div class="panel p-local">
+        <div class="p-head">
+          <div class="p-ico">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+          </div>
+          <div>
+            <div class="sub">LOCAL FREE COMPUTE</div>
+            <h2>本机免费算力（RTX 4060 / Ollama）</h2>
+          </div>
+        </div>
+        <div class="item">
+          <div class="lbl">适用任务</div>
+          <p><strong>批量文档清洗</strong>、资料脱敏整理、本地知识库检索、音视频初转写、高频初稿生成</p>
+        </div>
+        <div class="item">
+          <div class="lbl">核心优势</div>
+          <p><strong>边际成本为 ¥0</strong>；客户与政企敏感档案不出本机，隐私安全零顾虑</p>
+        </div>
+        <div class="item">
+          <div class="lbl">成本账单</div>
+          <p>仅消耗电费，已有电脑/消费级显卡直接开跑，无需按 Token 焦虑</p>
+        </div>
+        <div class="item">
+          <div class="lbl">能力边界</div>
+          <p>别拿小参数模型硬扛超长上下文推理或复杂架构设计，省小钱耽误大工期</p>
+        </div>
+      </div>
+
+      <div class="panel p-cloud">
+        <div class="p-head">
+          <div class="p-ico">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          </div>
+          <div>
+            <div class="sub">CLOUD FRONTIER API</div>
+            <h2>云端顶配模型 / 付费 API</h2>
+          </div>
+        </div>
+        <div class="item">
+          <div class="lbl">适用任务</div>
+          <p><strong>复杂架构设计</strong>、核心商业文案终稿、多步 Agent 编排、高精度代码审查</p>
+        </div>
+        <div class="item">
+          <div class="lbl">核心优势</div>
+          <p><strong>一次成活率极高</strong>，省下的数小时人工返工成本远超几美元 API 费</p>
+        </div>
+        <div class="item">
+          <div class="lbl">成本账单</div>
+          <p>按量/订阅付费，把钱精准花在“最后 20% 决定成败”的关键节点</p>
+        </div>
+        <div class="item">
+          <div class="lbl">能力边界</div>
+          <p>必须设预算上限与调用日志，严禁无监控循环裸跑导致账单爆炸</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule-box">
+      <div class="quote">一句话铁律：<span>脏活累活留本地，关键决策上云端</span></div>
+      <div class="note">算力服从产出 · 不盲目堆顶配</div>
+    </div>
+
+    <div class="footer">
+      <div>转发给正在纠结 AI 预算的老板或同行</div>
+      <div class="brand">青数聚 AI 实战 ｜ @maohaibo8248</div>
+    </div>
+  </div>
+</body>
+</html>

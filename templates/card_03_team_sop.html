@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1200px; height: 1350px; overflow: hidden;
+    background: #f6f4ee;
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+    color: #14161a;
+  }
+  .wrap {
+    width: 1200px; height: 1350px; padding: 54px 60px 44px;
+    background:
+      radial-gradient(520px 360px at 90% 8%, rgba(37, 99, 235, 0.09), transparent 65%),
+      radial-gradient(480px 360px at 10% 92%, rgba(5, 150, 105, 0.08), transparent 65%),
+      #f6f4ee;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .top-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 16px; border-bottom: 2px solid #14161a;
+  }
+  .kicker {
+    padding: 6px 16px; border-radius: 999px; background: #14161a; color: #f6f4ee;
+    font-size: 15px; font-weight: 800; letter-spacing: 0.06em;
+  }
+  .meta-r { font-family: Consolas, monospace; font-size: 16px; font-weight: 700; color: #2563eb; }
+  .header { margin: 22px 0 20px; }
+  .header h1 { font-size: 42px; font-weight: 900; line-height: 1.2; margin-bottom: 10px; }
+  .header h1 span { color: #2563eb; }
+  .header p { font-size: 21px; color: #475569; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; flex: 1; margin-bottom: 22px; }
+  .card {
+    background: #ffffff; border: 1.5px solid rgba(20, 22, 26, 0.12);
+    border-radius: 22px; padding: 30px 28px;
+    box-shadow: 0 12px 26px rgba(20, 22, 26, 0.05);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .c1 { border-top: 6px solid #14161a; }
+  .c2 { border-top: 6px solid #2563eb; }
+  .c3 { border-top: 6px solid #dc2626; }
+  .c4 { border-top: 6px solid #059669; }
+  .file-pill {
+    display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+    padding: 7px 14px; border-radius: 10px;
+    font-family: Consolas, monospace; font-size: 17px; font-weight: 800;
+  }
+  .c1 .file-pill { background: #f1f5f9; color: #14161a; }
+  .c2 .file-pill { background: #eff6ff; color: #1d4ed8; }
+  .c3 .file-pill { background: #fef2f2; color: #dc2626; }
+  .c4 .file-pill { background: #ecfdf5; color: #059669; }
+  .card h2 { font-size: 27px; font-weight: 900; color: #14161a; }
+  .card p { font-size: 19px; color: #334155; line-height: 1.56; }
+  .card .out {
+    margin-top: auto; padding: 12px 16px; border-radius: 12px;
+    background: #f8fafc; border: 1px dashed rgba(20, 22, 26, 0.18);
+    font-size: 16px; font-weight: 700; color: #1e293b;
+  }
+  .rule {
+    background: #14161a; color: #f6f4ee; border-radius: 16px;
+    padding: 20px 28px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .rule strong { font-size: 24px; }
+  .rule span { color: #7dd3fc; font-size: 17px; font-weight: 700; }
+  .footer {
+    margin-top: 16px; padding-top: 16px; border-top: 1.5px solid rgba(20, 22, 26, 0.14);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 19px; color: #475569; font-weight: 600;
+  }
+  .footer .brand { font-family: Consolas, monospace; color: #14161a; font-weight: 800; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-meta">
+      <div class="kicker">AI 资产沉淀架构 · 四件套模板</div>
+      <div class="meta-r">KNOWLEDGE OPS · 4 MARKDOWN FILES</div>
+    </div>
+    <div class="header">
+      <h1>把 AI 变成公司资产，只需要这 <span>4 个 Markdown 文件</span></h1>
+      <p>别让高价值经验烂在聊天记录里，一台普通电脑即可搭建团队私有能力库</p>
+    </div>
+    <div class="grid">
+      <div class="card c1">
+        <div class="file-pill">01 · RULES.md</div>
+        <h2>规则层｜定死默认行为</h2>
+        <p>把品牌语气、业务红线、禁止项与输出格式一次写死，每次开新任务自动继承加载，不再反复口头交代。</p>
+        <div class="out">产出：全团队输出风格 100% 统一</div>
+      </div>
+      <div class="card c2">
+        <div class="file-pill">02 · WORKFLOW.md</div>
+        <h2>流程层｜划清人机分工</h2>
+        <p>明确每类高频任务的固定路线：哪步丢给本地免费显卡，哪步上云端顶配 API，哪步必须真人终审把关。</p>
+        <div class="out">产出：新人照表跑通，不再凭感觉乱试</div>
+      </div>
+      <div class="card c3">
+        <div class="file-pill">03 · PITFALLS.md</div>
+        <h2>排雷层｜沉淀踩坑记忆</h2>
+        <p>把每次报错、平台限流、格式乱码与客户退稿教训全部记入台账，全员共享，绝不为同一个坑交两次学费。</p>
+        <div class="out">产出：团队踩坑成本趋近于零</div>
+      </div>
+      <div class="card c4">
+        <div class="file-pill">04 · TEMPLATES.md</div>
+        <h2>资产层｜固化高转化模板</h2>
+        <p>把验证过的高书签文案骨架、脚本指令与视觉图卡结构封成模板，新员工 30 分钟跑出老员工 80% 水准。</p>
+        <div class="out">产出：工具会换，资产长期复利</div>
+      </div>
+    </div>
+    <div class="rule">
+      <strong>核心心法：聊天记录会过期，Markdown 资产会复利</strong>
+      <span>建议收藏 · 今天就能建起你的第一个文件夹</span>
+    </div>
+    <div class="footer">
+      <div>转发给正在搭 AI 团队或一人公司的同行</div>
+      <div class="brand">青数聚 AI 实战 ｜ @maohaibo8248</div>
+    </div>
+  </div>
+</body>
+</html>

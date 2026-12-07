@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1200px; height: 900px; overflow: hidden;
+    background: #f6f4ee;
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+    color: #14161a;
+  }
+  .wrap {
+    width: 1200px; height: 900px; padding: 52px 60px 44px;
+    background:
+      radial-gradient(560px 360px at 90% 8%, rgba(37, 99, 235, 0.09), transparent 65%),
+      radial-gradient(480px 340px at 8% 92%, rgba(5, 150, 105, 0.08), transparent 65%),
+      #f6f4ee;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .masthead {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 18px; border-bottom: 2px solid #14161a;
+  }
+  .mh-left { display: flex; align-items: center; gap: 12px; }
+  .pill-dark {
+    padding: 6px 14px; border-radius: 999px; background: #14161a; color: #f6f4ee;
+    font-size: 14px; font-weight: 800; letter-spacing: 0.08em;
+  }
+  .mh-sub { font-size: 16px; font-weight: 700; color: #475569; }
+  .mh-right { font-family: Consolas, monospace; font-size: 16px; font-weight: 700; color: #2563eb; }
+
+  .hero { margin: 22px 0 18px; }
+  .hero h1 {
+    font-size: 50px; font-weight: 900; line-height: 1.18; letter-spacing: -0.02em;
+    color: #14161a; margin-bottom: 12px;
+  }
+  .hero h1 span { color: #2563eb; }
+  .hero p { font-size: 22px; color: #475569; font-weight: 500; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; flex: 1; margin: 10px 0 22px; }
+  .c {
+    background: #ffffff;
+    border: 1.5px solid rgba(20, 22, 26, 0.11);
+    border-radius: 22px; padding: 28px 26px;
+    box-shadow: 0 12px 28px rgba(20, 22, 26, 0.05);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .icon-box {
+    width: 54px; height: 54px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ib1 { background: #ecfdf5; color: #059669; }
+  .ib2 { background: #eff6ff; color: #2563eb; }
+  .ib3 { background: #fff7ed; color: #ea580c; }
+  .c .tag {
+    font-family: Consolas, monospace; font-size: 13px; font-weight: 800; color: #64748b;
+    letter-spacing: 0.08em;
+  }
+  .c h2 { font-size: 25px; font-weight: 900; color: #14161a; line-height: 1.25; }
+  .c p { font-size: 18px; color: #475569; line-height: 1.58; }
+  .c .metric {
+    margin-top: auto; padding: 11px 14px; border-radius: 10px;
+    font-size: 15.5px; font-weight: 800;
+  }
+  .m1 { background: #ecfdf5; color: #065f46; }
+  .m2 { background: #eff6ff; color: #1e40af; }
+  .m3 { background: #fff7ed; color: #9a3412; }
+
+  .footer {
+    background: #14161a; color: #f6f4ee; border-radius: 14px;
+    padding: 18px 26px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 18px; font-weight: 600;
+  }
+  .footer .brand { font-family: Consolas, monospace; color: #7dd3fc; font-weight: 800; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="masthead">
+      <div class="mh-left">
+        <span class="pill-dark">PINNED · 置顶宣言</span>
+        <span class="mh-sub">毛海波 · 青数聚创始人</span>
+      </div>
+      <div class="mh-right">2026–2027 公开实战档案</div>
+    </div>
+
+    <div class="hero">
+      <h1>只发能照着跑通的 <span>AI 商业落地</span> 实战</h1>
+      <p>把过去一年给政企和商家真实交付的工作流全部脱敏公开，拒绝概念空谈</p>
+    </div>
+
+    <div class="cards">
+      <div class="c">
+        <div class="icon-box ib1">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+        </div>
+        <div class="tag">TRACK 01 · COMPUTE</div>
+        <h2>本地算力降本方案</h2>
+        <p>消费级显卡 + 开源模型承担 80% 脏活，敏感客户档案不出本机。</p>
+        <div class="metric m1">实测目标：砍掉 70%+ 无效 API 账单</div>
+      </div>
+
+      <div class="c">
+        <div class="icon-box ib2">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5 11 15M15.5 7.5 13 15M9 6h6"/></svg>
+        </div>
+        <div class="tag">TRACK 02 · AGENTS</div>
+        <h2>多智能体实战工作流</h2>
+        <p>AI 干 80% 采集清洗与初稿 + 人工把 20% 终审关，固化成可复用 Skill。</p>
+        <div class="metric m2">实测目标：把重复耗时压成流水线</div>
+      </div>
+
+      <div class="c">
+        <div class="icon-box ib3">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        </div>
+        <div class="tag">TRACK 03 · GROWTH</div>
+        <h2>政企培训与获客矩阵</h2>
+        <p>按岗位拆解真实提效闭环，跑通公域干货到高客单商单的最小飞轮。</p>
+        <div class="metric m3">实测目标：先种试验田，跑通再铺量</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>评论区留下你在做的 AI 方向，我逐条看、同频蓝V必互关 🤝</div>
+      <div class="brand">@maohaibo8248</div>
+    </div>
+  </div>
+</body>
+</html>

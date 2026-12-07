@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1200px; height: 1500px; overflow: hidden;
+    background: #f6f4ee;
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+    color: #14161a;
+  }
+  .wrap {
+    width: 1200px; height: 1500px; padding: 54px 60px 46px;
+    background:
+      radial-gradient(520px 340px at 92% 6%, rgba(220, 38, 38, 0.08), transparent 65%),
+      radial-gradient(480px 360px at 8% 94%, rgba(5, 150, 105, 0.08), transparent 65%),
+      #f6f4ee;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .top-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 16px; border-bottom: 2px solid #14161a;
+  }
+  .kicker {
+    padding: 6px 16px; border-radius: 999px;
+    background: #dc2626; color: #ffffff;
+    font-size: 15px; font-weight: 800; letter-spacing: 0.06em;
+  }
+  .meta-r { font-family: Consolas, monospace; font-size: 16px; font-weight: 700; color: #475569; }
+
+  .header {
+    display: grid; grid-template-columns: 1fr 220px; gap: 24px; align-items: center;
+    margin: 20px 0 18px;
+  }
+  .header h1 {
+    font-size: 46px; font-weight: 900; line-height: 1.2; color: #14161a; margin-bottom: 10px;
+  }
+  .header h1 span { color: #dc2626; }
+  .header p { font-size: 20px; color: #475569; }
+  .stat-pill {
+    background: #ffffff; border: 2px solid #14161a; border-radius: 20px;
+    padding: 18px 20px; text-align: center;
+    box-shadow: 6px 6px 0 #14161a;
+  }
+  .stat-pill .big { font-size: 54px; font-weight: 900; color: #dc2626; line-height: 1; }
+  .stat-pill .lbl { font-size: 15px; font-weight: 700; color: #334155; margin-top: 6px; }
+
+  .list { display: flex; flex-direction: column; gap: 18px; flex: 1; justify-content: center; }
+  .row {
+    background: #ffffff; border: 1.5px solid rgba(20, 22, 26, 0.12);
+    border-radius: 20px; padding: 22px 24px;
+    box-shadow: 0 8px 20px rgba(20, 22, 26, 0.04);
+    display: grid; grid-template-columns: 56px 1fr 30px 1.25fr; gap: 16px; align-items: center;
+  }
+  .num {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: #14161a; color: #f6f4ee;
+    display: flex; align-items: center; justify-content: center;
+    font-family: Consolas, monospace; font-size: 22px; font-weight: 800;
+  }
+  .col-bad {
+    background: #fef2f2; border: 1px solid #fecaca; border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .col-good {
+    background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .mini-tag { font-size: 13px; font-weight: 800; letter-spacing: 0.04em; margin-bottom: 5px; }
+  .col-bad .mini-tag { color: #dc2626; }
+  .col-good .mini-tag { color: #059669; }
+  .col-bad p { font-size: 19px; font-weight: 800; color: #7f1d1d; line-height: 1.38; }
+  .col-good p { font-size: 18px; font-weight: 600; color: #064e3b; line-height: 1.45; }
+  .col-good p strong { color: #022c22; font-weight: 900; }
+  .arr { text-align: center; font-size: 24px; font-weight: 900; color: #94a3b8; }
+
+  .footer {
+    margin-top: 18px; padding-top: 18px; border-top: 1.5px solid rgba(20, 22, 26, 0.14);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 19px; color: #475569; font-weight: 600;
+  }
+  .footer .brand { font-family: Consolas, monospace; color: #14161a; font-weight: 800; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-meta">
+      <div class="kicker">AI 落地避坑清单 · 建议收藏转发</div>
+      <div class="meta-r">FIELD NOTES · 青数聚实战复盘</div>
+    </div>
+
+    <div class="header">
+      <div>
+        <h1>企业和团队落 AI，<br />钱全白花在这 <span>5 个坑</span> 上</h1>
+        <p>服务十几家政企与商家后总结的一线排雷对照表</p>
+      </div>
+      <div class="stat-pill">
+        <div class="big">90%</div>
+        <div class="lbl">预算浪费源于误区</div>
+      </div>
+    </div>
+
+    <div class="list">
+      <div class="row">
+        <div class="num">01</div>
+        <div class="col-bad">
+          <div class="mini-tag">× 常见烧钱误区</div>
+          <p>一上来买最贵云端 API 和顶配会员</p>
+        </div>
+        <div class="arr">→</div>
+        <div class="col-good">
+          <div class="mini-tag">✓ 一线真实解法</div>
+          <p><strong>80% 清洗/初稿/检索</strong>用本地免费算力足够，先跑通 ROI 再升级。</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="num">02</div>
+        <div class="col-bad">
+          <div class="mini-tag">× 常见烧钱误区</div>
+          <p>把“买了一堆工具”当成“完成落地”</p>
+        </div>
+        <div class="arr">→</div>
+        <div class="col-good">
+          <div class="mini-tag">✓ 一线真实解法</div>
+          <p>没写进<strong>岗位 SOP 与业务流</strong>的 AI 只是玩具，员工一周就退回手工。</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="num">03</div>
+        <div class="col-bad">
+          <div class="mini-tag">× 常见烧钱误区</div>
+          <p>迷信全自动一键批量发帖与托管</p>
+        </div>
+        <div class="arr">→</div>
+        <div class="col-good">
+          <div class="mini-tag">✓ 一线真实解法</div>
+          <p>全自动极易限流封号。正解：<strong>AI 干 80% 脏活 + 人工把 20% 观点发布关</strong>。</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="num">04</div>
+        <div class="col-bad">
+          <div class="mini-tag">× 常见烧钱误区</div>
+          <p>同时开 5 条业务线，每条都半死不活</p>
+        </div>
+        <div class="arr">→</div>
+        <div class="col-good">
+          <div class="mini-tag">✓ 一线真实解法</div>
+          <p>先挑最痛的 1 个环节<strong>种“试验田”</strong>，7 天跑通最小样板再复制铺量。</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="num">05</div>
+        <div class="col-bad">
+          <div class="mini-tag">× 常见烧钱误区</div>
+          <p>只留聊天记录，不沉淀团队资产</p>
+        </div>
+        <div class="arr">→</div>
+        <div class="col-good">
+          <div class="mini-tag">✓ 一线真实解法</div>
+          <p>聊完就忘等于白干。有效 Prompt 与脚本必须固化为<strong>可复用 Skill 库</strong>。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>收藏发给团队 · 少踩一个坑就是真省钱</div>
+      <div class="brand">青数聚 AI 实战 ｜ @maohaibo8248</div>
+    </div>
+  </div>
+</body>
+</html>

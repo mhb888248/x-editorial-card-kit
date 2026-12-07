@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1200px; height: 1280px; overflow: hidden;
+    background: #f6f4ee;
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+    color: #14161a;
+  }
+  .wrap {
+    width: 1200px; height: 1280px; padding: 54px 60px 44px;
+    background:
+      radial-gradient(520px 360px at 90% 10%, rgba(37, 99, 235, 0.1), transparent 65%),
+      radial-gradient(480px 360px at 10% 90%, rgba(234, 88, 12, 0.08), transparent 65%),
+      #f6f4ee;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .top-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 16px; border-bottom: 2px solid #14161a;
+  }
+  .kicker {
+    padding: 6px 16px; border-radius: 999px; background: #2563eb; color: #ffffff;
+    font-size: 15px; font-weight: 800; letter-spacing: 0.05em;
+  }
+  .meta-r { font-family: Consolas, monospace; font-size: 16px; font-weight: 700; color: #475569; }
+  .header { margin: 22px 0 22px; }
+  .header h1 { font-size: 40px; font-weight: 900; line-height: 1.2; margin-bottom: 10px; }
+  .header h1 span { color: #2563eb; }
+  .header p { font-size: 20px; color: #475569; }
+  .flow { display: flex; flex-direction: column; gap: 18px; flex: 1; justify-content: center; }
+  .step {
+    background: #ffffff; border: 1.5px solid rgba(20, 22, 26, 0.12);
+    border-radius: 20px; padding: 24px 28px;
+    box-shadow: 0 10px 22px rgba(20, 22, 26, 0.04);
+    display: grid; grid-template-columns: 118px 1fr 140px; gap: 22px; align-items: center;
+  }
+  .s-no {
+    background: #14161a; color: #f6f4ee; border-radius: 14px; padding: 14px 0;
+    text-align: center; font-family: Consolas, monospace; font-size: 20px; font-weight: 800;
+  }
+  .s-body h2 { font-size: 24px; font-weight: 900; margin-bottom: 6px; color: #14161a; }
+  .s-body p { font-size: 18px; color: #475569; line-height: 1.5; }
+  .s-time {
+    text-align: center; padding: 10px 12px; border-radius: 12px;
+    background: #eff6ff; color: #1d4ed8; font-size: 16px; font-weight: 800;
+  }
+  .channels {
+    margin-top: 18px; background: #14161a; color: #f6f4ee; border-radius: 18px;
+    padding: 22px 28px; display: grid; grid-template-columns: 1fr repeat(4, auto); gap: 14px; align-items: center;
+  }
+  .channels strong { font-size: 20px; }
+  .ch {
+    padding: 9px 16px; border-radius: 10px; background: rgba(255,255,255,0.12);
+    font-size: 15.5px; font-weight: 700; color: #e2e8f0;
+  }
+  .footer {
+    margin-top: 16px; padding-top: 16px; border-top: 1.5px solid rgba(20, 22, 26, 0.14);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 19px; color: #475569; font-weight: 600;
+  }
+  .footer .brand { font-family: Consolas, monospace; color: #14161a; font-weight: 800; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-meta">
+      <div class="kicker">一人公司与创始人 IP 获客流水线</div>
+      <div class="meta-r">40 MIN / DAY · 1×4 CONTENT MATRIX</div>
+    </div>
+    <div class="header">
+      <h1>每天 40 分钟，用 AI 跑通 <span>1 份实战 × 4 端复用</span> 获客矩阵</h1>
+      <p>告别人工蛮力卷日更：一次一线思考，同时喂饱四个高价值流量池</p>
+    </div>
+    <div class="flow">
+      <div class="step">
+        <div class="s-no">STEP 01</div>
+        <div class="s-body">
+          <h2>抓 1 个一线真问题（不追泛娱乐）</h2>
+          <p>只记录今天帮客户解决的 1 个卡点、跑通的 1 个脚本或刚踩完的 1 个真实大坑。</p>
+        </div>
+        <div class="s-time">耗时 10 分钟</div>
+      </div>
+      <div class="step">
+        <div class="s-no">STEP 02</div>
+        <div class="s-body">
+          <h2>AI 按固定规则出初稿 + 高清信息图</h2>
+          <p>加载 RULES.md 压成「直给结论 + 避坑清单 + 1 张高对比视觉图卡」，干掉 80% 排版脏活。</p>
+        </div>
+        <div class="s-time">耗时 15 分钟</div>
+      </div>
+      <div class="step">
+        <div class="s-no">STEP 03</div>
+        <div class="s-body">
+          <h2>人工 20% 终审删掉 AI 味 + 手动发布</h2>
+          <p>补上真实数字与鲜明立场，人工点发 X 吃满蓝V分成与 2 小时冷启动红利（严禁自动发帖）。</p>
+        </div>
+        <div class="s-time">耗时 10 分钟</div>
+      </div>
+      <div class="step">
+        <div class="s-no">STEP 04</div>
+        <div class="s-body">
+          <h2>一鱼四吃多端分发 + 承接官网收口</h2>
+          <p>同一套逻辑顺手拆成公众号与视频号口播提纲，全部引流至个人服务单页转化高客单商单。</p>
+        </div>
+        <div class="s-time">耗时 5 分钟</div>
+      </div>
+    </div>
+    <div class="channels">
+      <strong>一次产出 · 四端收口 →</strong>
+      <div class="ch">X 蓝V分成</div>
+      <div class="ch">公众号图文</div>
+      <div class="ch">视频号口播</div>
+      <div class="ch">官网接商单</div>
+    </div>
+    <div class="footer">
+      <div>收藏照抄 · 把内容获客变成可持续跑的流水线</div>
+      <div class="brand">青数聚 AI 实战 ｜ @maohaibo8248</div>
+    </div>
+  </div>
+</body>
+</html>
